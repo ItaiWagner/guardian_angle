@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Self-Harm Risk Detector",
+  "description": "Locally detects potential self-harm or suicide-related language on web pages.",
+  "version": "0.1.0",
+  "permissions": ["activeTab", "scripting", "notifications", "storage"],
+  "host_permissions": ["https://api.emailjs.com/*", "https://cdn.jsdelivr.net/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

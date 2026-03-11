@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="icon-wrapper">
+        <img src="icons/icon48.png" alt="Risk Scanner Icon" class="icon" />
+      </div>
+      <h1 class="title">Guardian Angel Risk Scanner</h1>
+    </div>
+
+    <div id="status" class="status-container">
+      <div class="status-card">
+        <div class="status-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4M12 16h.01"/>
+          </svg>
+        </div>
+        <div class="status-content">
+          <p class="status-text">Scanning...</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="signals" class="signals-container" style="display: none;">
+      <div class="signals-header">Detected Signals</div>
+      <div id="signals-list" class="signals-list"></div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-card">
+        <div class="info-icon">ℹ️</div>
+        <p class="info-text">
+          This tool is not a diagnosis. If someone may be in danger, contact local emergency services.
+        </p>
+      </div>
+      <div class="hotline-card">
+        <div class="hotline-icon">📞</div>
+        <div class="hotline-content">
+          <p class="hotline-label">Crisis Hotline</p>
+          <p class="hotline-number">US: Call or text <strong>988</strong></p>
+          <p class="hotline-subtext">International: find local helplines</p>
+        </div>
+      </div>
+      
+      <div class="email-config-card">
+        <div class="email-icon">📧</div>
+        <div class="email-content">
+          <div class="email-header-row">
+            <p class="email-label">Email Notifications</p>
+            <label class="toggle-switch">
+              <input type="checkbox" id="email-toggle" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div id="email-inputs-container" style="display: none;">
+            <div class="email-input-group">
+              <input 
+                type="text" 
+                id="contact-name-input" 
+                class="email-input" 
+                placeholder="Your name"
+              />
+            </div>
+            <div class="email-input-group" style="margin-top: 6px;">
+              <input 
+                type="email" 
+                id="email-input" 
+                class="email-input" 
+                placeholder="Your email address"
+              />
+              <button id="save-email-btn" class="save-email-btn">Save</button>
+            </div>
+            <p class="email-status" id="email-status"></p>
+            <p class="email-help-text">
+              Enter your contact information to receive email alerts when high-risk patterns are detected.
+            </p>
+          </div>
+          <p class="email-help-text" id="email-disabled-text" style="display: none; margin-top: 8px;">
+            Email notifications are currently disabled.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
